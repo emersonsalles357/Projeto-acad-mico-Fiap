@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EMR Finanças</title>
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="./CSS/styles.css"/>
+</head>
+<body class="bg-emr">
+
+  <!-- ========== OFFCANVAS (MENU MOBILE) ========== -->
+  <div class="offcanvas offcanvas-start emr-offcanvas" tabindex="-1" id="mobileMenu">
+    <div class="offcanvas-header border-bottom border-emr-light">
+      <div class="d-flex align-items-center gap-2">
+        <span class="fw-semibold text-uppercase small tracking-wide">EMR Finanças</span>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+      <nav class="nav flex-column p-3 nav-menu">
+        <a class="nav-link active" href="#dashboard"><i class="bi bi-columns-gap me-2"></i>Dashboard</a>
+        <a class="nav-link" href="#recebimentos"><i class="bi bi-cash-coin me-2"></i>Recebimentos</a>
+        <a class="nav-link" href="#gastos"><i class="bi bi-credit-card-2-front me-2"></i>Gastos</a>
+        <a class="nav-link" href="#investimentos"><i class="bi bi-graph-up-arrow me-2"></i>Investimentos</a>
+        <a class="nav-link" href="#ajuda"><i class="bi bi-question-circle me-2"></i>Ajuda</a>
+        <a class="nav-link mt-3 text-danger-emr" href="#"><i class="bi bi-box-arrow-right me-2"></i>Sair</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========== LAYOUT PRINCIPAL ========== -->
+  <div class="d-flex min-vh-100">
+
+    <!-- ===== MENU LATERAL (DESKTOP) ===== -->
+    <aside class="sidebar d-none d-md-flex flex-column">
+      <div class="sidebar-header">
+        <h1 class="h6 text-uppercase tracking-wide mb-0">EMR Finanças</h1>
+        <small class="text-emr-muted">Painel financeiro</small>
+      </div>
+
+      <nav class="nav flex-column mt-4 nav-menu">
+        <a class="nav-link active" href="#dashboard">
+          <i class="bi bi-columns-gap me-2"></i> Dashboard
+        </a>
+        <a class="nav-link" href="#recebimentos">
+          <i class="bi bi-cash-coin me-2"></i> Recebimentos
+        </a>
+        <a class="nav-link" href="#gastos">
+          <i class="bi bi-credit-card-2-front me-2"></i> Gastos
+        </a>
+        <a class="nav-link" href="#investimentos">
+          <i class="bi bi-graph-up-arrow me-2"></i> Investimentos
+        </a>
+        <a class="nav-link" href="#ajuda">
+          <i class="bi bi-question-circle me-2"></i> Ajuda
+        </a>
+
+        <div class="mt-auto pt-3 border-top border-emr-light">
+          <a class="nav-link text-danger-emr" href="#">
+            <i class="bi bi-box-arrow-right me-2"></i> Sair
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTEÚDO ===== -->
+    <main class="flex-grow-1 content-wrapper">
+
+      <!-- Topbar -->
+      <header class="content-topbar d-flex align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <!-- botão menu mobile -->
+          <button class="btn btn-outline-emr d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <div>
+            <div class="small text-emr-muted">Bem-vindo de volta</div>
+            <h2 class="h5 mb-0 fw-semibold">Painel EMR Finanças</h2>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div class="small text-emr-muted">Saldo consolidado</div>
+            <div class="fw-semibold text-info-emr">R$ 127.581,92</div>
+          </div>
+          <button class="btn btn-emr-primary btn-sm">
+            <i class="bi bi-cloud-arrow-down me-1"></i> Exportar
+          </button>
+        </div>
+      </header>
+
+      <div class="content-scroll">
+
+        <!-- ==== SEÇÃO LOGIN / HERO ==== -->
+        <section class="section-block" id="login">
+          <div class="row g-4 align-items-center">
+
+            <div class="col-md-6">
+              <div class="hero-card animated-card">
+                <img src= "Imagens/Adobe Express - file.png" class="hero-logo" alt="EMR" />
+                <h3 class="h6 text-uppercase tracking-wide text-emr-muted mb-3">
+                  Acesse sua conta
+                </h3>
+
+                <button class="btn btn-emr-primary w-100 mb-2">
+                  ENTRAR
+                  <span class="btn-circle-icon ms-2"><i class="bi bi-person"></i></span>
+                </button>
+
+                <div class="d-flex justify-content-between small mt-2">
+                  <a href="#" class="link-emr">cadastre-se</a>
+                  <a href="#" class="link-emr">recuperar senha</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="welcome-card animated-card delay-1">
+                <h4 class="h6 text-uppercase tracking-wide mb-3 text-center">
+                  Seja bem-vindo
+                </h4>
+                <div class="question-pill mb-3">
+                  O QUE VOCÊ DESEJA ACESSAR?
+                </div>
+
+                <div class="assistant-box mb-3">
+                  <span>Olá! Como posso te ajudar?</span>
+                  <div class="assistant-avatar">S</div>
+                </div>
+
+                <div class="small text-emr-muted mb-2">Sugestões rápidas</div>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <button class="chip-btn w-100"><i class="bi bi-cash-coin me-1"></i>Recebimentos</button>
+                  </div>
+                  <div class="col-6">
+                    <button class="chip-btn w-100"><i class="bi bi-graph-up-arrow me-1"></i>Investimentos</button>
+                  </div>
+                  <div class="col-6">
+                    <button class="chip-btn w-100"><i class="bi bi-credit-card-2-front me-1"></i>Gastos</button>
+                  </div>
+                  <div class="col-6">
+                    <button class="chip-btn secondary w-100">Como inserir novo investimento?</button>
+                  </div>
+                  <div class="col-6">
+                    <button class="chip-btn secondary w-100">Como excluir um gasto?</button>
+                  </div>
+                  <div class="col-6">
+                    <button class="chip-btn secondary w-100">Como alterar um gasto?</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==== MENU PRINCIPAL ==== -->
+        <section class="section-block" id="dashboard">
+          <h3 class="section-title">Menu Principal</h3>
+          <div class="row g-3 animated-list">
+            <div class="col-md-4">
+              <div class="menu-card animated-card">
+                <div>
+                  <div class="small text-emr-muted">Recebimentos</div>
+                  <div class="h6 mb-0 text-info-emr">R$ 10.973,12</div>
+                </div>
+                <div class="info-pill"><i class="bi bi-info-lg"></i></div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="menu-card animated-card delay-1">
+                <div>
+                  <div class="small text-emr-muted">Gastos</div>
+                  <div class="h6 mb-0 text-warning-emr">R$ 6.397,12</div>
+                </div>
+                <div class="info-pill"><i class="bi bi-info-lg"></i></div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="menu-card animated-card delay-2">
+                <div>
+                  <div class="small text-emr-muted">Investimentos</div>
+                  <div class="h6 mb-0 text-success-emr">R$ 15.394,03</div>
+                </div>
+                <div class="info-pill"><i class="bi bi-info-lg"></i></div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <button class="menu-card add-card animated-card delay-3">
+                <i class="bi bi-plus-circle me-2"></i>Adicionar novo
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==== RECEBIMENTOS ==== -->
+        <section class="section-block" id="recebimentos">
+          <h3 class="section-title">Recebimentos 2025</h3>
+
+          <div class="row g-3 animated-list">
+
+            <!-- Cada card com data-* para o modal -->
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div
+                class="month-card animated-card"
+                role="button"
+                data-bs-toggle="modal"
+                data-bs-target="#detalheMesModal"
+                data-mes="Outubro/25"
+                data-valor="R$ 15.937,02"
+                data-transacoes="14 transações"
+                data-atualizacao="última atualização 14/10/2025"
+              >
+                <div class="small text-emr-muted text-uppercase">Outubro/25</div>
+                <div class="h6 mb-1 text-info-emr">R$ 15.937,02</div>
+                <div class="meta">14 transações</div>
+                <div class="meta">última atualização 14/10/2025</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div
+                class="month-card animated-card delay-1"
+                role="button"
+                data-bs-toggle="modal"
+                data-bs-target="#detalheMesModal"
+                data-mes="Setembro/25"
+                data-valor="R$ 20.937,12"
+                data-transacoes="8 transações"
+                data-atualizacao="última atualização 30/09/2025"
+              >
+                <div class="small text-emr-muted text-uppercase">Setembro/25</div>
+                <div class="h6 mb-1 text-info-emr">R$ 20.937,12</div>
+                <div class="meta">8 transações</div>
+                <div class="meta">última atualização 30/09/2025</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div
+                class="month-card animated-card delay-2"
+                role="button"
+                data-bs-toggle="modal"
+                data-bs-target="#detalheMesModal"
+                data-mes="Agosto/25"
+                data-valor="R$ 9.397,03"
+                data-transacoes="11 transações"
+                data-atualizacao="última atualização 31/08/2025"
+              >
+                <div class="small text-emr-muted text-uppercase">Agosto/25</div>
+                <div class="h6 mb-1 text-info-emr">R$ 9.397,03</div>
+                <div class="meta">11 transações</div>
+                <div class="meta">última atualização 31/08/2025</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div
+                class="month-card animated-card delay-3"
+                role="button"
+                data-bs-toggle="modal"
+                data-bs-target="#detalheMesModal"
+                data-mes="Julho/25"
+                data-valor="R$ 7.619,37"
+                data-transacoes="17 transações"
+                data-atualizacao="última atualização 31/07/2025"
+              >
+                <div class="small text-emr-muted text-uppercase">Julho/25</div>
+                <div class="h6 mb-1 text-info-emr">R$ 7.619,37</div>
+                <div class="meta">17 transações</div>
+                <div class="meta">última atualização 31/07/2025</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div
+                class="month-card animated-card delay-4"
+                role="button"
+                data-bs-toggle="modal"
+                data-bs-target="#detalheMesModal"
+                data-mes="Junho/25"
+                data-valor="R$ 15.128,76"
+                data-transacoes="20 transações"
+                data-atualizacao="última atualização 30/06/2025"
+              >
+                <div class="small text-emr-muted text-uppercase">Junho/25</div>
+                <div class="h6 mb-1 text-info-emr">R$ 15.128,76</div>
+                <div class="meta">20 transações</div>
+                <div class="meta">última atualização 30/06/2025</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div
+                class="month-card animated-card delay-5"
+                role="button"
+                data-bs-toggle="modal"
+                data-bs-target="#detalheMesModal"
+                data-mes="Maio/25"
+                data-valor="R$ 2.347,30"
+                data-transacoes="5 transações"
+                data-atualizacao="última atualização 31/05/2025"
+              >
+                <div class="small text-emr-muted text-uppercase">Maio/25</div>
+                <div class="h6 mb-1 text-info-emr">R$ 2.347,30</div>
+                <div class="meta">5 transações</div>
+                <div class="meta">última atualização 31/05/2025</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="year-selector mt-4">
+            <button class="btn-year active">2025</button>
+            <button class="btn-year">2024</button>
+            <button class="btn-year">2023</button>
+            <button class="btn-year">2022</button>
+          </div>
+        </section>
+
+        <!-- SEÇÕES SIMBÓLICAS PARA ÂNCORAS -->
+        <section class="section-block" id="gastos">
+          <h3 class="section-title">Gastos</h3>
+          <p class="text-emr-muted">Área reservada para futura tela de gastos.</p>
+        </section>
+
+        <section class="section-block" id="investimentos">
+          <h3 class="section-title">Investimentos</h3>
+          <p class="text-emr-muted">Área reservada para futura tela de investimentos.</p>
+        </section>
+
+        <section class="section-block" id="ajuda">
+          <h3 class="section-title">Ajuda</h3>
+          <p class="text-emr-muted">Central de ajuda e suporte EMR Finanças.</p>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DETALHE DE MÊS -->
+  <div class="modal fade" id="detalheMesModal" tabindex="-1" aria-labelledby="detalheMesLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-emr-modal">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="detalheMesLabel">Detalhes do mês</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-emr-muted mb-1">Valor recebido</p>
+          <p class="h5 mb-3" data-field="valor"></p>
+
+          <p class="small text-emr-muted mb-1">Transações</p>
+          <p class="mb-3" data-field="transacoes"></p>
+
+          <p class="small text-emr-muted mb-1">Última atualização</p>
+          <p class="mb-0" data-field="atualizacao"></p>
+        </div>
+        <div class="modal-footer border-0 justify-content-between">
+          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">
+            Fechar
+          </button>
+          <button type="button" class="btn btn-emr-primary btn-sm">
+            Ver extrato completo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script: scroll suave + preencher modal -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Scroll suave nos links do menu
+      const navLinks = document.querySelectorAll('a.nav-link[href^="#"]');
+
+      navLinks.forEach(link => {
+        link.addEventListener("click", (event) => {
+          const href = link.getAttribute("href");
+          const targetId = href && href.startsWith("#") ? href.substring(1) : null;
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+
+          if (targetEl) {
+            event.preventDefault();
+
+            // se for do offcanvas (mobile), fecha antes de rolar
+            const offcanvasEl = document.getElementById("mobileMenu");
+            if (offcanvasEl) {
+              const offInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+              if (offInstance) offInstance.hide();
+            }
+
+            targetEl.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+          }
+        });
+      });
+
+      // Preencher modal de detalhes do mês
+      const modalEl = document.getElementById("detalheMesModal");
+      if (modalEl) {
+        modalEl.addEventListener("show.bs.modal", (event) => {
+          const card = event.relatedTarget;
+          if (!card) return;
+
+          const mes = card.dataset.mes || "";
+          const valor = card.dataset.valor || "";
+          const transacoes = card.dataset.transacoes || "";
+          const atualizacao = card.dataset.atualizacao || "";
+
+          modalEl.querySelector(".modal-title").textContent = `Recebimentos - ${mes}`;
+          modalEl.querySelector('[data-field="valor"]').textContent = valor;
+          modalEl.querySelector('[data-field="transacoes"]').textContent = transacoes;
+          modalEl.querySelector('[data-field="atualizacao"]').textContent = atualizacao;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
